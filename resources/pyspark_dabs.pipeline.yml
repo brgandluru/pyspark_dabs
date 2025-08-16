@@ -1,0 +1,14 @@
+# The main pipeline for pyspark_dabs
+resources:
+  pipelines:
+    pyspark_dabs_pipeline:
+      name: pyspark_dabs_pipeline
+      catalog: workspace
+      schema: pyspark_dabs_${bundle.target}
+      serverless: true
+      libraries:
+        - notebook:
+            path: ../src/dlt_pipeline.ipynb
+
+      configuration:
+        bundle.sourcePath: ${workspace.file_path}/src
